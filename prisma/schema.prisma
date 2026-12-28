@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Neon PostgreSQL
+// DATABASE_URL：pooled 連線（主機名稱含 -pooler），給 App 查詢用
+// DIRECT_URL：  直連（主機名稱不含 -pooler），給 prisma db push 建表用
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Subscription {
+  id              Int            @id @default(autoincrement())
+  name            String
+  /// 影音 | 音樂 | 健身 | 工具 | 其他
+  category        String
+  /// 金額 (TWD)
+  amount          Float
+  /// WEEKLY | MONTHLY | QUARTERLY | YEARLY
+  cycle           String
+  /// 下次扣款日（以 UTC 午夜儲存日期）
+  nextBillingDate DateTime
+  /// 提前提醒天數：1 | 3 | 7
+  remindDays      Int            @default(3)
+  /// ACTIVE | PAUSED | CANCELLED
+  status          String         @default("ACTIVE")
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  notifications   Notification[]
+}
+
+model Notification {
+  id             Int          @id @default(autoincrement())
+  subscriptionId Int
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  /// REMINDER（即將扣款）| BILLED（已扣款並推進下一期）
+  type           String
+  /// 此通知對應的扣款期別日期，用來避免同一期重複發送
+  billingDate    DateTime
+  message        String
+  read           Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  @@unique([subscriptionId, billingDate, type])
+}
