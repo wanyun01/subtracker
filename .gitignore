@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.vercel
+
+# 環境變數（含資料庫密碼）
+.env
+.env*.local
+!.env.example

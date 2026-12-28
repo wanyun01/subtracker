@@ -1,0 +1,20 @@
+`msstore` 來源要求您必須先檢視下列合約，再使用。
+Terms of Transaction: https://aka.ms/microsoft-store-terms-of-transaction
+來源需要將目前電腦的 2 個字母地理區域傳輸到後端服務，才能正確(例如"US")。
+
+找到 Git [Git.Git] 版本 2.56.1.2
+此應用程式已由其擁有者授權給您。
+Microsoft 不負任何責任，也不會授與協力廠商封裝的任何授權。
+正在下載 https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe
+已成功驗證安裝程式雜湊
+正在啟動套件安裝...
+安裝程式會要求以系統管理員身分執行。預期提供提示。
+已成功安裝
+找到 GitHub CLI [GitHub.cli] 版本 2.108.0
+此應用程式已由其擁有者授權給您。
+Microsoft 不負任何責任，也不會授與協力廠商封裝的任何授權。
+正在下載 https://github.com/cli/cli/releases/download/v2.108.0/gh_2.108.0_windows_amd64.msi
+已成功驗證安裝程式雜湊
+正在啟動套件安裝...
+已成功安裝
+FINISHED 
